@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: smart-city-bus-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/smart_city_bus?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+app:
+  jwt-secret: YB9zXfSbL6jKQ2TPaNxdRk4rGvWmZ7sHq8cVcF9gB2L6pR4tYQS5p8uXw5rT1y2z
+  jwt-expiration-ms: 86400000
+  default-city: Vijayawada
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
